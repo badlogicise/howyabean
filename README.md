@@ -1,25 +1,25 @@
-# editable.js [![Build Status](https://drone.livingdocs.io/api/badges/livingdocsIO/editable.js/status.svg)](https://drone.livingdocs.io/livingdocsIO/editable.js)
+# fishstick
 
 ## What is it about?
 
 A JavaScript API that defines a friendly and browser-consistent content editable interface.
 
-Check out the [demo](https://livingdocsio.github.io/editable.js/).
+Check out the [demo](https://livingdocsio.github.io/fishstick/).
 It features a formatting toolbar and the default insert, split and merge behavior that allow to add and remove content blocks like paragraphs easily.
 
 Editable is built for block level elements containing only phrasing content. This normally means `p`, `h1`-`h6`, `blockquote` etc. elements. This allows editable to be lean and mean since it is only concerned with formatting and not with layouting.
 
-We made editable.js to support our vision of online document editing. Have a look at [livingdocs.io](http://livingdocs.io/).
+We made fishstick to support our vision of online document editing. Have a look at [livingdocs.io](http://livingdocs.io/).
 
 ## Installation
 
 Via npm:
 
 ```shell
-npm install --save @livingdocs/editable.js
+npm install --save @livingdocs/fishstick
 ```
 
-You can either `require('@livingdocs/editable.js')` or find a prebuilt file in the npm bundle `dist/editable.js`.
+You can either `require('@livingdocs/fishstick')` or find a prebuilt file in the npm bundle `dist/fishstick`.
 
 ## Events Overview
 
@@ -82,7 +82,7 @@ editable.selection((editableElement, selection) => {
 
 We haven't got around to make this documentation comprehensive enough. In the meantime you can find the API methods in [src/core.js](src/core.js) and the default implementation in [src/default-behavior.js](src/default-behavior.js).
 
-To find out what you can do with the the editable.js `cursor` and `selection` objects see [src/cursor.js](src/cursor.js) and [src/selection.js](src/selection.js).
+To find out what you can do with the the fishstick `cursor` and `selection` objects see [src/cursor.js](src/cursor.js) and [src/selection.js](src/selection.js).
 
 
 ## Development
@@ -113,10 +113,10 @@ npm run test:all
 # javascript linting (configuration in .eslintrc)
 npm run lint
 
-# build editable.js
+# build fishstick
 npm run build
 ```
 
 ## License
 
-editable.js is licensed under the [MIT License](LICENSE).
+fishstick is licensed under the [MIT License](LICENSE).
