@@ -12,13 +12,19 @@ steps:
     GH_TOKEN:
       from_secret: GH_TOKEN
 
-- name: npm-install
+- name: install
   image: cypress/browsers:node14.15.0-chrome86-ff82
   commands: [npm ci]
+
+- name: audit
+  image: cypress/browsers:node14.15.0-chrome86-ff82
+  commands: ["npm audit"]
+  depends_on: [install]
 
 - name: test
   image: cypress/browsers:node14.15.0-chrome86-ff82
   commands: ["npm run test:ci -s"]
+  depends_on: [install]
 
 - name: release
   image: livingdocs/semantic-release:v1.0.0
@@ -29,6 +35,7 @@ steps:
       from_secret: NPM_TOKEN
   when:
     event: [push]
+  depends_on: [test]
 
 - name: publish-gh-pages
   image: plugins/gh-pages
@@ -39,11 +46,12 @@ steps:
       from_secret: GH_TOKEN
   when:
     event: [tag]
+  depends_on: [test]
 
 trigger:
-  event: [push, tag]
+  event: [push, tag, pr]
 ---
 kind: signature
-hmac: 502c120397692f6acfa40a7faf03118348601d00a0a36a25b4aef0f1968d188f
+hmac: 91b814119239e91c7ab7b3ecf810c1f2f79f977cf40013233c8e4e4cbb574d5a
 
 ...
